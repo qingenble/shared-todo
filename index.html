@@ -469,13 +469,15 @@
     if (busy || queue.length || polling) return Promise.resolve();
     polling = true;
     return fetchRemote(false).then(function (r) {
+      loaded = true;
       if (!r.unchanged) {
         state = r.content;
         sha = r.sha;
         if (!editingId) render();
         else updateStatsOnly();
+      } else if (!editingId) {
+        updateStatsOnly();
       }
-      loaded = true;
       setSync('ok');
     }).catch(function (err) {
       setSync('error');
