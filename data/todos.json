@@ -1,5 +1,14 @@
 {
   "version": 1,
-  "updatedAt": 1798109856443,
-  "items": []
+  "updatedAt": 1798111000298,
+  "items": [
+    {
+      "id": "t_my1gv2yg_tzmpf",
+      "text": "火锅底料",
+      "done": false,
+      "by": "访客741",
+      "createdAt": 1798110999736,
+      "updatedAt": 1798110999736
+    }
+  ]
 }
