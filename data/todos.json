@@ -1,23 +1,7 @@
 {
   "version": 1,
-  "updatedAt": 1798102775097,
+  "updatedAt": 1798102778599,
   "items": [
-    {
-      "id": "t_my1bxskv_5c90q",
-      "text": "测试待办A 买咖啡",
-      "done": true,
-      "by": "访客734",
-      "createdAt": 1798102728175,
-      "updatedAt": 1798102731681
-    },
-    {
-      "id": "t_my1byjf8_0xz7n",
-      "text": "测试待办A 买两杯咖啡",
-      "done": true,
-      "by": "访客870",
-      "createdAt": 1798102762964,
-      "updatedAt": 1798102770175
-    },
     {
       "id": "t_my1bys8d_gxerc",
       "text": "测试待办B 未完成项",
