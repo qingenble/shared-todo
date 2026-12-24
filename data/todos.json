@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798102763602,
+  "updatedAt": 1798102767181,
   "items": [
     {
       "id": "t_my1bxskv_5c90q",
@@ -13,10 +13,10 @@
     {
       "id": "t_my1byjf8_0xz7n",
       "text": "测试待办A 买咖啡",
-      "done": false,
+      "done": true,
       "by": "访客870",
       "createdAt": 1798102762964,
-      "updatedAt": 1798102762964
+      "updatedAt": 1798102766470
     }
   ]
 }
