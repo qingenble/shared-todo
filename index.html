@@ -70,6 +70,8 @@
   .sync.busy i{background:var(--warn);animation:pulse 1s ease-in-out infinite}
   .sync.error i{background:var(--danger)}
   .sync.error{color:var(--danger)}
+  .sync.readonly i{background:var(--warn)}
+  .sync.readonly{color:#a5620a}
   @keyframes pulse{50%{opacity:.35}}
 
   /* ===== 卡片外壳 ===== */
@@ -312,6 +314,7 @@
     $sync.className = 'sync ' + status;
     $syncText.textContent = status === 'ok' ? '已同步'
       : status === 'busy' ? '同步中…'
+      : status === 'readonly' ? '只读 · 当前网络无法写入'
       : status === 'error' ? '同步失败，重试中' : '连接中…';
   }
 
@@ -457,7 +460,12 @@
           toast('同步失败，已恢复为服务器上的最新内容');
           return fetchRemote(true).then(function (r) {
             if (r && r.content) { state = r.content; sha = r.sha; render(); }
-          }).catch(function () {});
+            setSync('ok');
+          }).catch(function () {
+            return fetchStatic().then(function (r) {
+              state = r.content; sha = null; render(); setSync('readonly');
+            }).catch(function () {});
+          });
         });
       }
       tryOnce();
@@ -465,9 +473,21 @@
   }
 
   /* ============ 轮询远端变化 ============ */
+  // API 不可达时的兜底：读取同源静态文件（GitHub Pages 上的 data/todos.json），只读
+  function fetchStatic() {
+    return fetch('./data/todos.json?t=' + Date.now(), { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('static ' + res.status);
+      return res.json();
+    }).then(function (content) {
+      if (!content || !Array.isArray(content.items)) content = { version: 1, updatedAt: 0, items: [] };
+      return { sha: null, content: content, etag: null, readonly: true };
+    });
+  }
+
   function poll() {
     if (busy || queue.length || polling) return Promise.resolve();
     polling = true;
+    function done() { polling = false; }
     return fetchRemote(false).then(function (r) {
       loaded = true;
       if (!r.unchanged) {
@@ -479,10 +499,20 @@
         updateStatsOnly();
       }
       setSync('ok');
-    }).catch(function (err) {
-      setSync('error');
-      if (!loaded) { loaded = true; render(); }
-    }).then(function () { polling = false; });
+      done();
+    }).catch(function () {
+      return fetchStatic().then(function (r) {
+        loaded = true;
+        state = r.content;
+        sha = null;
+        if (!editingId) render();
+        else updateStatsOnly();
+        setSync('readonly');
+      }).catch(function () {
+        setSync('error');
+        if (!loaded) { loaded = true; render(); }
+      }).then(done);
+    });
   }
 
   function updateStatsOnly() {
