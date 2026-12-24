@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798111029105,
+  "updatedAt": 1798111031150,
   "items": [
     {
       "id": "t_my1gvhxk_f6lmf",
@@ -45,10 +45,10 @@
     {
       "id": "t_my1gvn9l_k95j2",
       "text": "6",
-      "done": false,
+      "done": true,
       "by": "访客741",
       "createdAt": 1798111026057,
-      "updatedAt": 1798111026057
+      "updatedAt": 1798111027385
     }
   ]
 }
