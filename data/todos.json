@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1798111078117,
+  "updatedAt": 1798111080179,
   "items": [
     {
       "id": "t_my1gvhxk_f6lmf",
@@ -25,14 +25,6 @@
       "by": "访客741",
       "createdAt": 1798111022768,
       "updatedAt": 1798111022768
-    },
-    {
-      "id": "t_my1gvlm9_ajwsa",
-      "text": "4",
-      "done": false,
-      "by": "访客741",
-      "createdAt": 1798111023921,
-      "updatedAt": 1798111039225
     }
   ]
 }
